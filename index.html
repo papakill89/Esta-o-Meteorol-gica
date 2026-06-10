@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estação Meteorológica</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:2.5rem;
+}
+
+.weather-card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.city{
+    text-align:center;
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+.temperature{
+    text-align:center;
+    font-size:4rem;
+    font-weight:bold;
+}
+
+.condition{
+    text-align:center;
+    font-size:1.3rem;
+    margin-bottom:25px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.stat{
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.stat h3{
+    margin-bottom:8px;
+}
+
+.update{
+    text-align:center;
+    margin-top:20px;
+    font-size:0.9rem;
+    opacity:0.8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🌦️ Estação Meteorológica</h1>
+    </div>
+
+    <div class="weather-card">
+        <div class="city">Curitiba - PR</div>
+
+        <div class="temperature" id="temp">22°C</div>
+        <div class="condition" id="condition">Parcialmente Nublado</div>
+
+        <div class="stats">
+            <div class="stat">
+                <h3>💧 Umidade</h3>
+                <p id="humidity">68%</p>
+            </div>
+
+            <div class="stat">
+                <h3>🌬️ Vento</h3>
+                <p id="wind">12 km/h</p>
+            </div>
+
+            <div class="stat">
+                <h3>📈 Pressão</h3>
+                <p id="pressure">1015 hPa</p>
+            </div>
+
+            <div class="stat">
+                <h3>🌡️ Sensação</h3>
+                <p id="feels">24°C</p>
+            </div>
+        </div>
+
+        <div class="update" id="updateTime">
+            Atualizado agora
+        </div>
+    </div>
+</div>
+
+<script>
+
+function atualizarDados() {
+
+    const temperatura = Math.floor(Math.random() * 10) + 18;
+    const umidade = Math.floor(Math.random() * 30) + 50;
+    const vento = Math.floor(Math.random() * 20) + 5;
+    const pressao = Math.floor(Math.random() * 20) + 1005;
+    const sensacao = temperatura + 1;
+
+    const condicoes = [
+        "Ensolarado ☀️",
+        "Nublado ☁️",
+        "Parcialmente Nublado 🌤️",
+        "Chuva Fraca 🌦️",
+        "Tempestade ⛈️"
+    ];
+
+    document.getElementById("temp").innerText =
+        temperatura + "°C";
+
+    document.getElementById("humidity").innerText =
+        umidade + "%";
+
+    document.getElementById("wind").innerText =
+        vento + " km/h";
+
+    document.getElementById("pressure").innerText =
+        pressao + " hPa";
+
+    document.getElementById("feels").innerText =
+        sensacao + "°C";
+
+    document.getElementById("condition").innerText =
+        condicoes[Math.floor(Math.random() * condicoes.length)];
+
+    document.getElementById("updateTime").innerText =
+        "Última atualização: " +
+        new Date().toLocaleTimeString("pt-BR");
+}
+
+setInterval(atualizarDados, 5000);
+
+</script>
+
+</body>
+</html>
